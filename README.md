@@ -7,9 +7,7 @@ PHP/MySQL clinic website and administration portal.
 This repository is configured for a free Render web service using Docker. The app needs an **external MySQL-compatible database**; Render does not provide a free managed MySQL database. The free web service has an ephemeral filesystem: uploaded gallery media, generated documents, and local logs can disappear after restarts or redeployments. Use demo data only—never real patient or clinical information.
 
 1. A suitable free-demo option is [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/), which offers a MySQL-compatible connection and a free monthly quota (currently 5 GiB row storage and 50 million request units for eligible instances). It is not a production substitute for a managed healthcare database; usage limits can restrict connections. Create a **MySQL-compatible** instance, keep its credentials private, and configure its public endpoint firewall with the Render service's outbound IP ranges. Do not open the database to all IPs.
-2. In Render, create a Blueprint from this repository and enter the database and mail-provider values in the service's environment settings. Do not put credentials in GitHub or share them in chat.
-3. Before initializing the database, set a unique `INITIAL_ADMIN_PASSWORD` of at least 12 characters in a private environment. `INITIAL_ADMIN_PASSWORD` is used only by the installer and is not the normal application login setting.
-4. From a PHP CLI environment with network access to the database, run the installer from the repository root. In PowerShell:
+2. Before deploying the web service, initialize the database from a PHP CLI environment that can connect to it. Set a unique `INITIAL_ADMIN_PASSWORD` of at least 12 characters in your private shell; this value is only used by the installer, not by the web service. From the repository root, run the installer. In PowerShell:
 
    ```powershell
    $env:DB_HOST = "your-database-host"
@@ -24,9 +22,10 @@ This repository is configured for a free Render web service using Docker. The ap
    php .\database\install.php
    ```
 
-   For TiDB Cloud Starter, use the host, user name (including the provider-required prefix), and port shown by its connection dialog. Set `DB_SSL_CA` to a trusted CA bundle on the machine running the installer; the Render Blueprint uses the Docker image's system CA bundle for the deployed app. If you choose a different provider, use its host, port, and TLS instructions instead. Set credentials only in your local shell or hosting dashboard—never in project files. Sign in with `admin@snowwhitedental.rw` and the password supplied to the installer, then change account details as appropriate.
-5. Deploy the service and set `SITE_URL` to the actual HTTPS Render URL if you use scheduled email/reminder commands.
-6. To seed optional demo dentists, set a separate `DEMO_DENTIST_PASSWORD` (at least 12 characters) and run `php .\database\install.php --demo`. Do not use demo accounts in production.
+   For TiDB Cloud Starter, use the host, user name (including the provider-required prefix), and port shown by its connection dialog. Set `DB_SSL_CA` to a trusted CA bundle on the machine running the installer; the Render Blueprint uses the Docker image's system CA bundle for the deployed app. If you choose a different provider, use its host, port, and TLS instructions instead. Set credentials only in your local shell or hosting dashboard—never in project files. Remove/unset `INITIAL_ADMIN_PASSWORD` after installation.
+3. In Render, create a Blueprint from this repository and enter the database settings in the service's private environment. Add mail-provider variables there only if you have a verified sender and want to enable email. Do not put credentials in GitHub or share them in chat.
+4. Deploy the service, then sign in with `admin@snowwhitedental.rw` and the password supplied to the installer. Set `SITE_URL` to the actual HTTPS Render URL if you use scheduled email/reminder commands.
+5. To seed optional demo dentists, set a separate `DEMO_DENTIST_PASSWORD` (at least 12 characters) and run `php .\database\install.php --demo`. Do not use demo accounts in production.
 
 Email notifications require a verified sender and a configured provider API key. The included Render Blueprint offers Brevo and Resend environment variables; configure only the provider you intend to use. Scheduled announcements and reminders need a scheduler that can run `database/reminders.php`; they are not guaranteed to run automatically on a free web service.
 

@@ -23,8 +23,6 @@ services:
         sync: false
       - key: DB_PASS
         sync: false
-      - key: INITIAL_ADMIN_PASSWORD
-        sync: false
       - key: MAIL_PROVIDER
         value: brevo
       - key: BREVO_API_KEY
