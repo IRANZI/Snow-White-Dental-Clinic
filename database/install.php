@@ -15,7 +15,7 @@ define('APP', ROOT . '/app');
 require APP . '/config/config.php';
 require APP . '/core/helpers.php';
 spl_autoload_register(function ($class) {
-    foreach (['core', 'models', 'controllers'] as $dir) {
+    foreach (['core', 'models', 'controllers', ''] as $dir) {
         if (is_file($f = APP . "/$dir/$class.php")) {
             require $f;
         }
