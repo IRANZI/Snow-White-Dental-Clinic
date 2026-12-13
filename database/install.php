@@ -23,7 +23,7 @@ spl_autoload_register(function ($class) {
 });
 
 if (filter_var(getenv('DB_CREATE_DATABASE') ?: 'true', FILTER_VALIDATE_BOOLEAN)) {
-    $server = new PDO('mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';charset=utf8mb4', DB_USER, DB_PASS, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $server = new PDO('mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';charset=utf8mb4', DB_USER, DB_PASS, database_pdo_options());
     $server->exec('CREATE DATABASE IF NOT EXISTS `' . DB_NAME . '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
     echo "Database " . DB_NAME . " ready\n";
 } else {
