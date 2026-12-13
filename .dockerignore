@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+!.env.example
+.idea
+.vscode
+storage
+database/backups
+deploy
+*.log
+uploads/images
+uploads/avatars/*
+!uploads/avatars/logo.png

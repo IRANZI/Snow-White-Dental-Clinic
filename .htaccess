@@ -1,0 +1,12 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Block direct access to application code, SQL/installer files and private uploads
+  RewriteRule ^(app|database|storage|fpdf17|frontend-gateway|deploy)(/|$) - [F,L]
+  # Real files (css, js, vendors, images) are served as-is
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>

@@ -1,0 +1,38 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+app/config/local*.php
+
+# Runtime data, logs, backups and generated deployment files
+/storage/
+/database/backups/
+/deploy/
+*.log
+
+# Uploaded media: publish only generic, approved starter artwork
+/uploads/*
+!/uploads/.htaccess
+!/uploads/site/
+/uploads/site/*
+!/uploads/site/about.svg
+!/uploads/site/hero.svg
+!/uploads/services/
+/uploads/services/*
+!/uploads/services/conservativedentistry.svg
+!/uploads/services/cosmeticdentistry.svg
+!/uploads/services/endodontics.svg
+!/uploads/services/orthodontics.svg
+!/uploads/services/pediatricdentistry.svg
+!/uploads/services/periodontics.svg
+!/uploads/services/prosthodontics.svg
+!/uploads/services/restorativedentistry.svg
+!/uploads/avatars/
+/uploads/avatars/*
+!/uploads/avatars/logo.png
+
+# Common local tooling
+.idea/
+.vscode/
+Thumbs.db
+desktop.ini

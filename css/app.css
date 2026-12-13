@@ -1,0 +1,157 @@
+/* Small additions on top of the CelestialUI template, in the logo colours (royal blue) */
+.navbar .navbar-brand-wrapper .navbar-brand.brand-text {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #fff;
+  letter-spacing: .5px;
+}
+.sidebar-initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  background: #1b4fc8;
+  color: #fff;
+  font-weight: 700;
+}
+.auth .brand-text { font-size: 1.6rem; font-weight: 700; color: #1b4fc8; }
+.flag-card { border-left: 4px solid #ff4747; }
+.ok-card { border-left: 4px solid #3bd949; }
+.statement-table td:last-child, .statement-table th:last-child { text-align: right; }
+.statement-table tr.total td { font-weight: 700; border-top: 2px solid #212529; }
+.table td.text-right, .table th.text-right { text-align: right; }
+.item-row .form-control { min-width: 90px; }
+.unverified-ribbon { font-size: .75rem; letter-spacing: .5px; }
+
+/* Shared modal (forms and detail pages load here) */
+#app-modal .modal-dialog { margin-top: 4.5rem; }
+#app-modal .modal-xl { max-width: 1140px; }
+#app-modal .modal-body { background: #e8eff9; padding: 1.25rem 1.25rem 0; max-height: calc(100vh - 11rem); overflow-y: auto; }
+#app-modal .modal-header { align-items: center; }
+#app-modal .modal-body .grid-margin { margin-bottom: 1.25rem; }
+@media (max-width: 575px) {
+  #app-modal .modal-dialog { margin: 4rem .5rem; }
+  #app-modal .modal-body { padding: .75rem .75rem 0; }
+}
+
+/* Reports: printable on A4 landscape */
+.print-only { display: none; }
+.report-print-head { margin-bottom: 12px; border-bottom: 2px solid #000; padding-bottom: 6px; }
+.report-table td, .report-table th { white-space: nowrap; }
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  body, .content-wrapper { background: #fff !important; }
+  .navbar, .sidebar, .footer, .theme-setting-wrapper, .no-print, .page-head-row, #app-modal,
+  .btn, .btn-group, .alert .close { display: none !important; }
+  .print-only { display: block !important; }
+  .container-scroller, .page-body-wrapper, .main-panel { padding: 0 !important; margin: 0 !important; width: 100% !important; min-height: 0 !important; }
+  .content-wrapper { padding: 0 !important; }
+  .row > [class*="col-"] { flex: 1 1 0; max-width: 100%; }
+  .card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+  .card-body { padding: 10px !important; }
+  .grid-margin { margin-bottom: 8px !important; }
+  .table-responsive { overflow: visible !important; }
+  .report-table { font-size: 9.5px; }
+  .report-table td, .report-table th { padding: 3px 5px !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  .progress { border: 1px solid #ccc; }
+}
+
+/* Login screen: photo background (back.jpg) with the form card in front */
+.auth.login-bg {
+  background-color: #1a0f14;          /* shown while the photo loads */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+.auth.login-bg .auth-form-light {
+  background: rgba(255, 255, 255, .96);
+  border-radius: 10px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, .45);
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 991px) {
+  .auth.login-bg { background-attachment: scroll; }   /* fixed backgrounds misbehave on phones */
+  .auth.login-bg .col-lg-4 { padding: 0 16px; }
+}
+
+/* Login face (Font Awesome): neutral -> disappointed on a wrong password, smiling welcome on success */
+.login-face { text-align: center; font-size: 72px; line-height: 1; margin: 4px 0 14px; }
+.login-face-neutral { color: #9c9fa6; animation: face-bob 3s ease-in-out infinite; }
+.login-face-sad     { color: #e3342f; animation: face-shake .6s ease-in-out 2, face-droop 1.2s ease-in-out .9s forwards; }
+.login-face-happy   { color: #17c964; animation: face-pop .7s cubic-bezier(.2, 1.6, .4, 1) both, face-bob 2.4s ease-in-out .7s infinite; }
+@keyframes face-bob   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes face-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-10px) rotate(-6deg); } 40%, 80% { transform: translateX(10px) rotate(6deg); } }
+@keyframes face-droop { to { transform: translateY(4px) rotate(-8deg); } }
+@keyframes face-pop   { 0% { transform: scale(.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .login-face { animation: none !important; } }
+
+/* Profile photos (avatar() helper): photo cropped to a circle, or initials */
+.avatar-img { border-radius: 50%; object-fit: cover; display: inline-block; vertical-align: middle; background: #e8eff9; }
+.avatar-initials { border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: #1b4fc8; color: #fff; font-weight: 700; vertical-align: middle; }
+.avatar-lg { box-shadow: 0 4px 14px rgba(0, 0, 0, .15); border: 3px solid #fff; }
+.navbar .nav-profile .avatar-img, .navbar .nav-profile .avatar-initials { border: 2px solid rgba(255, 255, 255, .7); }
+
+/* ---------- SNOW WHITE DENTAL CLINIC ---------- */
+.navbar .navbar-brand-wrapper .navbar-brand.brand-logo img.app-logo { height: 46px; width: auto; max-width: 210px; }
+.navbar .navbar-brand-wrapper .navbar-brand.brand-logo-mini img.app-logo-mini { height: 34px; width: 34px; object-fit: cover; object-position: left; }
+.page-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 1.25rem; }
+.page-head-row h3 { margin: 0; font-size: 1.4rem; font-weight: 700; color: #0b2e7a; }
+.stat-card .stat-value { font-size: 2rem; font-weight: 700; color: #0b2e7a; line-height: 1.1; }
+.stat-card .stat-label { color: #6c757d; font-size: .9rem; }
+.stat-card.highlight { border-left: 5px solid #1b4fc8; }
+.stat-card a { text-decoration: none; }
+.alert-medical { background: #fff4e5; border-left: 5px solid #e3342f; color: #7a2e08; }
+.request-old { background: #fff8e1 !important; }
+.slot-pill { display: inline-block; margin: 0 6px 6px 0; }
+.thread { max-height: 460px; overflow-y: auto; padding: 10px; background: #f6f8fc; border-radius: 8px; }
+.msg { max-width: 75%; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; }
+.msg.mine { background: #1b4fc8; color: #fff; margin-left: auto; }
+.msg.theirs { background: #fff; border: 1px solid #dfe6f3; }
+.msg small { display: block; opacity: .75; font-size: .75rem; margin-top: 4px; }
+.table td, .table th { vertical-align: middle; }
+.dl-grid dt { font-weight: 600; color: #6c757d; font-size: .85rem; }
+.dl-grid dd { margin-bottom: .75rem; }
+.menu-check { columns: 2; }
+@media (max-width: 767px) { .menu-check { columns: 1; } }
+.btn-book-app { background: #1b4fc8; border-color: #1b4fc8; color: #fff; font-weight: 600; }
+.btn-book-app:hover { background: #0b2e7a; border-color: #0b2e7a; color: #fff; }
+.sidebar .nav .nav-item .sidebar-menu-title { margin-top: .5rem; }
+
+/* dashboard: coloured dot in front of chart legends */
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.session-by-channel-legend li div:first-child { display: flex; align-items: center; }
+#circleProgress6 { max-width: 220px; margin: 0 auto; }
+.session-by-channel-legend li:before { display: none; }
+.session-by-channel-legend li { padding-left: 0; }
+/* progress circle: percentage centred inside the ring */
+.progressbar-js-circle { position: relative; }
+.progressbar-js-circle .progressbar-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; text-align: center; line-height: 1.1; }
+/* dashboard counters: compact (icon beside the number) */
+.counter-card .card-body { padding: .75rem 1rem; }
+.counter-card .counter-icon { font-size: 1.6rem; line-height: 1; }
+.counter-card .counter-value { font-size: 1.35rem; font-weight: 700; line-height: 1.1; color: #0b2e7a; }
+.counter-card .counter-label { font-size: .75rem; color: #6c757d; line-height: 1.2; }
+
+/* treated cases: service page and the booking form */
+.case-card { background: #fff; border: 1px solid #d6e1f5; border-radius: 16px; overflow: hidden; height: 100%; box-shadow: 0 6px 20px rgba(11, 46, 122, .07); }
+.case-photos { display: grid; grid-template-columns: 1fr; }
+.case-photos.two { grid-template-columns: 1fr 1fr; gap: 2px; background: #d6e1f5; }
+.case-photos figure { position: relative; margin: 0; }
+.case-photos img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.case-photos figcaption { position: absolute; left: 8px; top: 8px; background: rgba(7, 29, 79, .8); color: #fff; font-size: 12px; font-weight: 700;
+  border-radius: 20px; padding: 2px 10px; letter-spacing: .5px; }
+.case-body { padding: 12px 16px 14px; }
+.case-body strong { color: #0b2e7a; }
+.case-body p { margin: 6px 0 0; font-size: 14px; color: #4b5563; }
+.case-box { background: #eef3fc; border: 1px solid #d6e1f5; border-radius: 14px; padding: 14px; margin-bottom: 1rem; }
+.case-box[hidden] { display: none; }
+.case-box-title { font-weight: 700; color: #0b2e7a; margin-bottom: 10px; }
+.case-box-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.case-box .case-photos img { height: 150px; }
