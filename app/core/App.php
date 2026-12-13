@@ -24,9 +24,9 @@ class App
         $params = array_slice($parts, 2);
 
         $class = ucfirst($name) . 'Controller';
-        if (!is_file(APP . "/controllers/$class.php")) {
+        if (!class_exists($class)) {
             // short public pages: /services, /clinic, /contact ... live on HomeController
-            if (method_exists('HomeController', $name)) {
+            if (class_exists('HomeController') && method_exists('HomeController', $name)) {
                 $params = array_slice($parts, 1);
                 $class = 'HomeController';
                 $method = $name;

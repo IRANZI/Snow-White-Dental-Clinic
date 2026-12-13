@@ -54,6 +54,10 @@ spl_autoload_register(function ($class) {
             return;
         }
     }
+    $file = APP . "/$class.php";
+    if (is_file($file)) {
+        require $file;
+    }
 });
 
 set_exception_handler(function ($e) {
