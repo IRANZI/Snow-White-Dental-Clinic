@@ -3,7 +3,7 @@ $user = Auth::user();
 $page = $page ?? null;     // null on pages without a menu item (sign up, sign in...)
 $bookUrl = url('book' . (isset($bookService) ? '/' . (int) $bookService : ''));
 $nav = ['' => 'Home', 'services' => 'Services', 'clinic' => 'Our Clinic', 'dentists' => 'Our Dentists', 'testimonials' => 'Testimonials', 'contact' => 'Contact'];
-$wa = preg_replace('/\D+/', '', setting('whatsapp'));
+$wa = preg_replace('/\D+/', '', setting('whatsapp') ?: setting('phone') ?: '250792282561');
 try {
     $partners = DB::all('SELECT * FROM tbl_partners WHERE is_active = 1 ORDER BY display_order, partner_id');
 } catch (Throwable $e) {
