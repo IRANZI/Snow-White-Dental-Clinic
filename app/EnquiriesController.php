@@ -1,6 +1,6 @@
 <?php
 /**
- * Messages sent by visitors from the public Contact form.
+ * Messages and appointment requests sent by visitors through the public website.
  */
 class EnquiriesController extends Controller
 {

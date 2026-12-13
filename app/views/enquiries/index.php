@@ -1,5 +1,5 @@
 <div class="page-head-row"><h3>Website Enquiries</h3></div>
-<?php if (!$rows): ?><div class="card"><div class="card-body text-muted">No message from the Contact page yet.</div></div><?php endif; ?>
+<?php if (!$rows): ?><div class="card"><div class="card-body text-muted">No website enquiry or appointment request yet.</div></div><?php endif; ?>
 <?php foreach ($rows as $r): ?>
   <div class="card mb-3<?= $r['is_read'] ? '' : ' border-primary' ?>"><div class="card-body">
     <div class="d-flex justify-content-between flex-wrap">

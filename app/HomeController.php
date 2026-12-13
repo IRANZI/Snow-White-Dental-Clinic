@@ -199,18 +199,67 @@ class HomeController extends Controller
         $this->publicView('public/contact', ['page' => 'contact', 'title' => 'Contact Us']);
     }
 
-    /**
-     * Book Appointment button: signed-in patients go to the request form,
-     * visitors to Sign Up and then back to the form with the service chosen.
-     */
+    /** Signed-in patients use the full request form; visitors can request a callback without an account. */
     public function book($serviceId = null)
     {
         $target = 'portal/book' . ($serviceId ? '/' . (int) $serviceId : '');
         $user = Auth::user();
         if (!$user) {
-            $_SESSION['intended'] = $target;
-            flash('info', 'Create your free account (or sign in) to request an appointment.');
-            redirect('auth/signup');
+            $service = null;
+            if ($serviceId !== null) {
+                $service = DB::one(
+                    'SELECT service_id, service_name FROM tbl_services WHERE service_id = ? AND is_active = 1',
+                    [(int) $serviceId]
+                ) ?: $this->notFound();
+            }
+            $bookPath = 'book' . ($serviceId !== null ? '/' . (int) $serviceId : '');
+            if (is_post()) {
+                $this->requirePost();
+                $data = [
+                    'full_name' => input('full_name'),
+                    'email' => input('email'),
+                    'phone' => input('phone'),
+                ];
+                $errors = [];
+                if ($data['full_name'] === '' || mb_strlen($data['full_name']) > 150) {
+                    $errors[] = 'Please enter your name (150 characters or fewer).';
+                }
+                if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($data['email']) > 150) {
+                    $errors[] = 'Please enter a valid email address (150 characters or fewer).';
+                }
+                $phoneDigits = preg_replace('/\D+/', '', $data['phone']);
+                if (!preg_match('/\A[0-9+().\s-]{7,30}\z/', $data['phone'])
+                    || strlen($phoneDigits) < 7 || strlen($phoneDigits) > 15) {
+                    $errors[] = 'Please enter a valid telephone number.';
+                }
+                if (input('website') !== '') {
+                    $errors[] = 'Request rejected.';
+                }
+                if ($errors) {
+                    $this->fail($bookPath, $errors);
+                }
+
+                $serviceNote = $service ? ' for ' . $service['service_name'] : '';
+                $message = "Appointment request{$serviceNote}. Please contact the visitor to arrange a service and appointment time. No appointment has been confirmed.";
+                $id = DB::insert('tbl_enquiries', $data + [
+                    'message' => $message,
+                    'created_at' => date('Y-m-d H:i:s'),
+                ]);
+                Notifier::admins(
+                    'New appointment request from website',
+                    "{$data['full_name']} ({$data['email']}, {$data['phone']}) requested an appointment{$serviceNote}. Please contact them to arrange a date and time.",
+                    'enquiries',
+                    false
+                );
+                Audit::log('appointment_enquiry_received', 'enquiry', $id, null, null);
+                flash('success', 'Thank you. Your request was sent. The clinic will contact you to arrange a date and time; this is not yet a confirmed appointment.');
+                redirect($bookPath);
+            }
+            $this->publicView('public/book', [
+                'page' => null,
+                'title' => 'Request an Appointment',
+                'service' => $service,
+            ]);
         }
         if (Auth::can('portal/book')) {
             redirect($target);
