@@ -114,10 +114,6 @@ class ContentController extends Controller
         $this->authorize('content');
         $this->requirePost();
         $g = DB::one('SELECT * FROM tbl_gallery WHERE gallery_id = ?', [(int) $id]) ?: $this->notFound();
-        $caption = input('caption');
-        if (mb_strlen($caption) > 200) {
-            $this->fail('content#gallery', ['Gallery captions must be 200 characters or fewer.']);
-        }
         DB::run('DELETE FROM tbl_gallery WHERE gallery_id = ?', [$g['gallery_id']]);
         if (strpos($g['file_path'], 'uploads/gallery/') === 0 && is_file(ROOT . '/' . $g['file_path'])) {
             unlink(ROOT . '/' . $g['file_path']);
@@ -131,6 +127,10 @@ class ContentController extends Controller
         $this->authorize('content');
         $this->requirePost();
         $g = DB::one('SELECT * FROM tbl_gallery WHERE gallery_id = ?', [(int) $id]) ?: $this->notFound();
+        $caption = input('caption');
+        if (mb_strlen($caption) > 200) {
+            $this->fail('content#gallery', ['Gallery captions must be 200 characters or fewer.']);
+        }
 
         $hasPhoto = isset($_FILES['photo']) && ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
         $hasVideo = isset($_FILES['video']) && ($_FILES['video']['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;

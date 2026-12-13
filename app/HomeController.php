@@ -20,12 +20,14 @@ class HomeController extends Controller
 
     public function index()
     {
+        $now = date('Y-m-d H:i:s');
         $this->publicView('public/home', [
             'page' => '',
             'services' => $this->activeServices(),
             'posts' => DB::all(
-                'SELECT * FROM tbl_posts WHERE is_published = 1 AND COALESCE(published_at, created_at) <= NOW()
-                 ORDER BY COALESCE(published_at, created_at) DESC, post_id DESC LIMIT 3'
+                'SELECT * FROM tbl_posts WHERE is_published = 1 AND COALESCE(published_at, created_at) <= ?
+                 ORDER BY COALESCE(published_at, created_at) DESC, post_id DESC LIMIT 3',
+                [$now]
             ),
             'testimonials' => $this->publishedFeedback(6),
         ]);
@@ -34,18 +36,20 @@ class HomeController extends Controller
     /** /news and /news/{id}: announcements */
     public function news($id = null)
     {
+        $now = date('Y-m-d H:i:s');
         if ($id !== null) {
             $post = DB::one(
-                'SELECT * FROM tbl_posts WHERE post_id = ? AND is_published = 1 AND COALESCE(published_at, created_at) <= NOW()',
-                [(int) $id]
+                'SELECT * FROM tbl_posts WHERE post_id = ? AND is_published = 1 AND COALESCE(published_at, created_at) <= ?',
+                [(int) $id, $now]
             ) ?: $this->notFound();
             $this->publicView('public/news', ['page' => 'news', 'title' => $post['title'], 'post' => $post, 'posts' => []]);
         }
         $this->publicView('public/news', [
             'page' => 'news', 'title' => 'News & Announcements', 'post' => null,
             'posts' => DB::all(
-                'SELECT * FROM tbl_posts WHERE is_published = 1 AND COALESCE(published_at, created_at) <= NOW()
-                 ORDER BY COALESCE(published_at, created_at) DESC, post_id DESC LIMIT 50'
+                'SELECT * FROM tbl_posts WHERE is_published = 1 AND COALESCE(published_at, created_at) <= ?
+                 ORDER BY COALESCE(published_at, created_at) DESC, post_id DESC LIMIT 50',
+                [$now]
             ),
         ]);
     }

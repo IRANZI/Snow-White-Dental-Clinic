@@ -12,7 +12,7 @@ if (PHP_SAPI === 'cli-server') {
         $file = realpath(__DIR__ . DIRECTORY_SEPARATOR . ltrim($path, '/\\'));
         $root = realpath(__DIR__);
         $extension = $file ? strtolower(pathinfo($file, PATHINFO_EXTENSION)) : '';
-        $publicExtensions = ['css', 'js', 'map', 'woff', 'woff2', 'ttf', 'eot', 'svg', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'ico'];
+        $publicExtensions = ['css', 'js', 'map', 'woff', 'woff2', 'ttf', 'eot', 'svg', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'ico', 'mp4', 'webm', 'mov'];
         if ($file && $root && is_file($file) && strpos($file, $root . DIRECTORY_SEPARATOR) === 0
             && in_array($extension, $publicExtensions, true)) {
             return false;

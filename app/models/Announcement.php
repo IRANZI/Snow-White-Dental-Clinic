@@ -40,11 +40,13 @@ class Announcement
     /** Send notifications for scheduled posts that have become public. */
     public static function emailDuePublications(): int
     {
+        $now = date('Y-m-d H:i:s');
         $due = DB::all(
             "SELECT post_id FROM tbl_posts
              WHERE is_published = 1 AND emailed_at IS NULL
-               AND COALESCE(published_at, created_at) <= NOW()
-             ORDER BY published_at, post_id"
+               AND COALESCE(published_at, created_at) <= ?
+             ORDER BY published_at, post_id",
+            [$now]
         );
         foreach ($due as $post) {
             self::emailSubscribers((int) $post['post_id']);

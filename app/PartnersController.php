@@ -43,7 +43,7 @@ class PartnersController extends Controller
         ];
         $errors = [];
         if ($d['partner_name'] === '') $errors[] = 'The name is required.';
-        if ($d['website'] !== '' && !preg_match('#^https?://#i', $d['website'])) $errors[] = 'The website must start with https://';
+        if ($d['website'] !== '' && !preg_match('#^https://#i', $d['website'])) $errors[] = 'The website must start with https://';
         try {
             if ($logo = Upload::image('logo', 'partners')) {
                 $d['logo'] = $logo;
