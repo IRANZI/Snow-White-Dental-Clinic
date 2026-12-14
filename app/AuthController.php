@@ -56,9 +56,14 @@ class AuthController extends Controller
         });
 
         Audit::log('patient_registered', 'user', $userId, $d['email'], $userId);
-        self::sendVerification($userId, $d['email']);
+        $verificationSent = self::sendVerification($userId, $d['email']);
         Auth::login(['user_id' => $userId]);
-        flash('success', 'Welcome! Your account is ready. Please confirm your email address before your first request: we sent you a link.');
+        flash(
+            $verificationSent ? 'success' : 'warning',
+            $verificationSent
+                ? 'Welcome! Your account is ready. You can request an appointment now; confirming your email helps us send updates.'
+                : 'Welcome! Your account is ready, but we could not send the confirmation email. You can still request an appointment; please call the clinic if you need an update.'
+        );
         $to = $_SESSION['intended'] ?? 'dashboard';
         unset($_SESSION['intended']);
         redirect($to);
@@ -133,8 +138,13 @@ class AuthController extends Controller
         $this->requirePost();
         $user = $this->requireLogin();
         if (!$user['email_verified']) {
-            self::sendVerification((int) $user['user_id'], $user['user_email']);
-            flash('success', 'A new confirmation link was sent to ' . $user['user_email'] . '.');
+            $sent = self::sendVerification((int) $user['user_id'], $user['user_email']);
+            flash(
+                $sent ? 'success' : 'danger',
+                $sent
+                    ? 'A new confirmation link was sent to ' . $user['user_email'] . '.'
+                    : 'We could not send the confirmation email. Please check the address or contact the clinic.'
+            );
         }
         redirect('dashboard');
     }
@@ -193,7 +203,7 @@ class AuthController extends Controller
 
     /* ---------------- helpers ---------------- */
 
-    public static function sendVerification(int $userId, string $email): void
+    public static function sendVerification(int $userId, string $email): bool
     {
         $token = self::makeToken($userId, 'verify', 72 * 3600);
         $link = 'auth/verify/' . $token;
@@ -204,6 +214,7 @@ class AuthController extends Controller
         if (!$sent && APP_DEBUG) {
             flash('warning', 'The confirmation email could not be sent (see storage/mail.log). Development link: ' . Notifier::absolute($link));
         }
+        return $sent;
     }
 
     private static function makeToken(int $userId, string $purpose, int $ttl): string

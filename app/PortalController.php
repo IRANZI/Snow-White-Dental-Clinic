@@ -38,9 +38,6 @@ class PortalController extends Controller
         csrf_check();
 
         $errors = self::validateRequest($services);
-        if (!$user['email_verified']) {
-            $errors[] = 'Please confirm your email address first (see the link we sent you).';
-        }
         if ($open >= MAX_OPEN_REQUESTS) {
             $errors[] = 'You already have ' . $open . ' open requests or appointments. Please wait until one is completed, or contact the clinic.';
         }

@@ -1,6 +1,6 @@
 <div class="page-head-row"><h3>Book Appointment</h3></div>
 <?php if (!$user['email_verified']): ?>
-  <div class="alert alert-warning">Please confirm your email address before sending a request. Check your inbox for the link we sent to <?= e($user['user_email']) ?>.</div>
+  <div class="alert alert-warning">Your email address is not confirmed, but you can still send an appointment request. The clinic may call you at the phone number on your account. You can ask the clinic to verify your email if you cannot receive the confirmation link.</div>
 <?php endif; ?>
 <?php if ($open >= MAX_OPEN_REQUESTS): ?>
   <div class="alert alert-warning">You already have <?= (int) $open ?> open requests or appointments, the maximum. Please wait until one is completed.</div>

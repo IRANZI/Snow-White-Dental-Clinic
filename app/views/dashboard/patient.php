@@ -5,8 +5,8 @@
 
 <?php if (!$user['email_verified']): ?>
   <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between">
-    <span>Please confirm your email address (<?= e($user['user_email']) ?>) before your first request. Check your inbox for the link.</span>
-    <form method="post" action="<?= url('auth/resend') ?>" class="m-0"><?= csrf_field() ?><button class="btn btn-sm btn-warning">Send the link again</button></form>
+    <span>Your email address (<?= e($user['user_email']) ?>) is not confirmed. You can still request appointments; the clinic may call you at the phone number on your account.</span>
+    <form method="post" action="<?= url('auth/resend') ?>" class="m-0"><?= csrf_field() ?><button class="btn btn-sm btn-warning">Resend confirmation link</button></form>
   </div>
 <?php endif; ?>
 
