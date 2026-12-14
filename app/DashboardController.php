@@ -123,7 +123,7 @@ class DashboardController extends Controller
                     SUM(a.status IN ('confirmed','completed','no_show')) AS booked
              FROM tbl_staff st JOIN tbl_users u ON u.user_id = st.user_id AND u.status = 'active'
              LEFT JOIN tbl_appointments a ON a.dentist_id = st.staff_id AND DATE_FORMAT(a.appointment_date, '%Y-%m') = DATE_FORMAT(CURDATE(), '%Y-%m')
-             WHERE st.is_dentist = 1 GROUP BY st.staff_id ORDER BY booked DESC, u.user_names"
+             WHERE st.is_dentist = 1 GROUP BY st.staff_id, u.user_names ORDER BY booked DESC, u.user_names"
         );
 
         // 5. last 6 months (template "Sales Analytics" lines) and new patients (stacked bars)
