@@ -19,6 +19,7 @@ app/config/local*.php
 !/uploads/site/hero.svg
 !/uploads/site/clinic-about.jpg
 !/uploads/site/clinic-hero.jpg
+!/uploads/site/clinic-exterior.jpg
 !/uploads/site/treatments-overview.jpg
 !/uploads/site/service-restorative.jpg
 !/uploads/site/service-conservative.jpg
