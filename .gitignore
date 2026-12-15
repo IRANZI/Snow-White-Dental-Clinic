@@ -1,6 +1,4 @@
 # Local environment and secrets
-.env
-.env.*
 !.env.example
 app/config/local*.php
 
@@ -50,6 +48,7 @@ app/config/local*.php
 
 # Common local tooling
 .idea/
-.vscode/
 Thumbs.db
 desktop.ini
+config.bat
+node_modules
