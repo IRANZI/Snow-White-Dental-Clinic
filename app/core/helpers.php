@@ -128,6 +128,55 @@ function setting(string $key, string $default = ''): string
     return ($cache[$key] ?? '') !== '' ? $cache[$key] : $default;
 }
 
+/** Use the supplied clinic photography when the database still points to the starter illustrations. */
+function clinic_image(string $key, string $fallback): string
+{
+    $path = trim(setting($key));
+    $placeholders = [
+        'hero_image' => 'uploads/site/hero.svg',
+        'about_image' => 'uploads/site/about.svg',
+        'location_image' => 'uploads/site/about.svg',
+    ];
+
+    $absolutePath = ROOT . DIRECTORY_SEPARATOR . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $path);
+    if ($path === '' || $path === ($placeholders[$key] ?? null) || strpos($path, 'uploads/') !== 0 || !is_file($absolutePath)) {
+        return $fallback;
+    }
+
+    return $path;
+}
+
+/** Pick a supplied treatment photo for services that do not have their own uploaded image. */
+function service_photo(array $service): string
+{
+    $uploaded = trim((string) ($service['image'] ?? ''));
+    if ($uploaded !== '' && $uploaded !== 'uploads/site/about.svg') {
+        return $uploaded;
+    }
+
+    $label = strtolower((string) ($service['service_name'] ?? '') . ' ' . (string) ($service['category'] ?? ''));
+    $photos = [
+        'pediatric' => ['pediatric', 'paediatric', 'children', 'child', 'kids', 'infant'],
+        'orthodontics' => ['orthodont', 'braces', 'aligner'],
+        'endodontics' => ['endodont', 'root canal', 'root-canal'],
+        'prosthodontics' => ['prosthodont', 'crown', 'bridge', 'denture', 'implant'],
+        'periodontics' => ['periodont', 'gum', 'gingiv'],
+        'cosmetic' => ['cosmetic', 'whiten', 'veneer'],
+        'restorative' => ['restorative', 'filling', 'repair', 'restoration'],
+        'conservative' => ['conservative', 'preventive', 'preventative', 'checkup', 'check-up', 'cleaning'],
+    ];
+
+    foreach ($photos as $name => $keywords) {
+        foreach ($keywords as $keyword) {
+            if (str_contains($label, $keyword)) {
+                return 'uploads/site/service-' . $name . '.jpg';
+            }
+        }
+    }
+
+    return 'uploads/site/clinic-about.jpg';
+}
+
 /** The official clinic name, always in capitals */
 function clinic_name(): string
 {

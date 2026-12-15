@@ -4,12 +4,12 @@
 <section class="section pb-0" id="location">
   <div class="container">
     <h2 class="section-title">Find us</h2>
-    <p class="section-sub"><?= address_link() ?>. Look for the blue <strong><?= e(clinic_name()) ?></strong> sign on the ground floor.</p>
+    <p class="section-sub">Find our Remera location on the map, then call or message us if you need help getting here.</p>
     <div class="row">
       <div class="col-lg-7 mb-4">
         <figure class="location-photo mb-0">
-          <a href="<?= e(map_href()) ?>" target="_blank" rel="noopener" title="Open in Google Maps"><img src="<?= e(asset(setting('location_image', 'uploads/images/location.png'))) ?>" alt="Entrance of <?= e(clinic_name()) ?> at KG 17 Ave, Remera" loading="lazy"></a>
-          <figcaption><i class="typcn typcn-location"></i> Our entrance - <?= address_link() ?></figcaption>
+          <a href="<?= e(map_href()) ?>" target="_blank" rel="noopener" title="Open our location in Google Maps"><img src="<?= e(asset(clinic_image('location_image', clinic_image('about_image', 'uploads/site/clinic-about.jpg')))) ?>" alt="Example of modern dental care" loading="lazy" decoding="async"></a>
+          <figcaption><i class="typcn typcn-location"></i> Our Remera location - <?= address_link() ?></figcaption>
         </figure>
       </div>
       <div class="col-lg-5 mb-4 d-flex flex-column">

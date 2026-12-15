@@ -3,7 +3,7 @@
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-6 mb-4">
-        <img src="<?= e(asset($service['image'] ?: 'uploads/site/about.svg')) ?>" alt="<?= e($service['service_name']) ?>" class="service-photo">
+        <img src="<?= e(asset(service_photo($service))) ?>" alt="<?= e($service['service_name']) ?>" class="service-photo" decoding="async">
       </div>
       <div class="col-lg-6 mb-4">
         <h2 class="section-title text-lg-left"><?= e($service['service_name']) ?></h2>

@@ -30,12 +30,12 @@ $lng = setting('longitude', '30.1133056');
 
 <section class="section section-alt">
   <div class="container">
-    <h2 class="section-title">Photos and videos</h2>
-    <p class="section-sub">A look inside our clinic.</p>
+    <h2 class="section-title">Dental care and treatments</h2>
+    <p class="section-sub">A preview of the care and services available at our clinic.</p>
     <div class="row gallery">
       <?php if (!$gallery): ?>
-        <div class="col-md-6 mb-4"><figure><img src="<?= e(asset(setting('about_image', 'uploads/site/about.svg'))) ?>" alt="Treatment room"><figcaption>Treatment room</figcaption></figure></div>
-        <div class="col-md-6 mb-4"><figure><img src="<?= e(asset(setting('hero_image', 'uploads/site/hero.svg'))) ?>" alt="<?= e(clinic_name()) ?>"><figcaption><?= e(clinic_name()) ?></figcaption></figure></div>
+        <div class="col-md-6 mb-4"><figure><img src="<?= e(asset(clinic_image('about_image', 'uploads/site/clinic-about.jpg'))) ?>" alt="Illustrated modern dental care and smiling patients" loading="lazy" decoding="async"><figcaption>Modern dental care</figcaption></figure></div>
+        <div class="col-md-6 mb-4"><figure><img src="<?= e(asset(clinic_image('hero_image', 'uploads/site/clinic-hero.jpg'))) ?>" alt="A patient receiving a dental checkup" loading="lazy" decoding="async"><figcaption>Gentle dental checkups</figcaption></figure></div>
       <?php endif; ?>
       <?php foreach ($gallery as $g): $type = $g['media_type'] ?? 'image'; ?>
         <div class="col-sm-6 col-lg-4 mb-4"><figure>

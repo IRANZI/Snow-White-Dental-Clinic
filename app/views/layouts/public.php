@@ -5,14 +5,25 @@ $bookUrl = url('book' . (isset($bookService) ? '/' . (int) $bookService : ''));
 $nav = ['' => 'Home', 'services' => 'Services', 'clinic' => 'Our Clinic', 'dentists' => 'Our Dentists', 'testimonials' => 'Testimonials', 'contact' => 'Contact'];
 $wa = preg_replace('/\D+/', '', setting('whatsapp') ?: setting('phone') ?: '250792282561');
 try {
-    $partners = DB::all('SELECT * FROM tbl_partners WHERE is_active = 1 ORDER BY display_order, partner_id');
+    $partnerRows = DB::all('SELECT * FROM tbl_partners ORDER BY display_order, partner_id');
+    $partners = array_values(array_filter($partnerRows, fn($partner) => (int) $partner['is_active'] === 1));
 } catch (Throwable $e) {
+    $partnerRows = [];
     $partners = [];      // tables not created yet (database update not run)
+}
+// Use the supplied insurance logos as a starter display until partners are configured.
+// If the clinic has records but disables them all, keep the strip empty as requested.
+if (!$partnerRows) {
+    $partners = [
+        ['partner_name' => 'RSSB', 'partner_type' => 'Insurance', 'logo' => 'uploads/partners/rssb.jpg', 'website' => ''],
+        ['partner_name' => 'Britam', 'partner_type' => 'Insurance', 'logo' => 'uploads/partners/britam.jpg', 'website' => ''],
+        ['partner_name' => 'Eden Care', 'partner_type' => 'Insurance', 'logo' => 'uploads/partners/eden.jpg', 'website' => ''],
+    ];
 }
 // details search engines and Google Maps read about the clinic (schema.org Dentist)
 $business = [
     '@context' => 'https://schema.org', '@type' => 'Dentist', 'name' => clinic_name(), 'slogan' => setting('tagline'),
-    'url' => Notifier::absolute(''), 'logo' => Notifier::absolute('uploads/avatars/logo.png'), 'image' => Notifier::absolute(setting('hero_image', 'uploads/avatars/logo.png')),
+    'url' => Notifier::absolute(''), 'logo' => Notifier::absolute('uploads/avatars/logo.png'), 'image' => Notifier::absolute(clinic_image('hero_image', 'uploads/site/clinic-hero.jpg')),
     'telephone' => substr(tel_href(setting('phone')), 4), 'email' => setting('email'), 'hasMap' => map_href(),
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('address'), 'addressLocality' => 'Kigali', 'addressCountry' => 'RW'],
     'geo' => ['@type' => 'GeoCoordinates', 'latitude' => (float) setting('latitude', '-1.9539167'), 'longitude' => (float) setting('longitude', '30.1133056')],

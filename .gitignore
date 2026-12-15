@@ -17,6 +17,17 @@ app/config/local*.php
 /uploads/site/*
 !/uploads/site/about.svg
 !/uploads/site/hero.svg
+!/uploads/site/clinic-about.jpg
+!/uploads/site/clinic-hero.jpg
+!/uploads/site/treatments-overview.jpg
+!/uploads/site/service-restorative.jpg
+!/uploads/site/service-conservative.jpg
+!/uploads/site/service-pediatric.jpg
+!/uploads/site/service-cosmetic.jpg
+!/uploads/site/service-orthodontics.jpg
+!/uploads/site/service-endodontics.jpg
+!/uploads/site/service-prosthodontics.jpg
+!/uploads/site/service-periodontics.jpg
 !/uploads/services/
 /uploads/services/*
 !/uploads/services/conservativedentistry.svg
@@ -30,6 +41,11 @@ app/config/local*.php
 !/uploads/avatars/
 /uploads/avatars/*
 !/uploads/avatars/logo.png
+!/uploads/partners/
+/uploads/partners/*
+!/uploads/partners/britam.jpg
+!/uploads/partners/eden.jpg
+!/uploads/partners/rssb.jpg
 
 # Common local tooling
 .idea/

@@ -2,8 +2,11 @@
 $why = array_map(fn($l) => array_pad(explode('|', $l, 2), 2, ''), lines(setting('why_choose_us')));
 $whyIcons = ['typcn-user-outline', 'typcn-heart-outline', 'typcn-lightbulb', 'typcn-messages', 'typcn-star-outline', 'typcn-tick-outline'];
 $hours = lines(setting('hours_text'));
+$heroImage = clinic_image('hero_image', 'uploads/site/clinic-hero.jpg');
+$aboutImage = clinic_image('about_image', 'uploads/site/clinic-about.jpg');
+$locationImage = clinic_image('location_image', $aboutImage);
 ?>
-<section class="hero" style="background-image:url('<?= e(asset(setting('hero_image', 'uploads/site/hero.svg'))) ?>')">
+<section class="hero" style="background-image:url('<?= e(asset($heroImage)) ?>')">
   <div class="container">
     <p class="hero-name"><?= e(clinic_name()) ?></p>
     <div class="hero-marquee">
@@ -53,7 +56,7 @@ $hours = lines(setting('hours_text'));
       <div class="row align-items-stretch">
         <div class="col-lg-5">
           <div class="about-photo">
-            <img src="<?= e(asset(setting('about_image', 'uploads/site/about.svg'))) ?>" alt="A patient at <?= e(clinic_name()) ?>">
+            <img src="<?= e(asset($aboutImage)) ?>" alt="Modern dental care and smiling patients" loading="lazy" decoding="async">
             <div class="about-badge"><?= e(setting('tagline')) ?><small><?= e($hours[0] ?? '') ?></small></div>
           </div>
         </div>
@@ -88,6 +91,10 @@ $hours = lines(setting('hours_text'));
     <span class="eyebrow">What we do</span>
     <h2 class="section-title">Our Services</h2>
     <p class="section-sub">Complete dental care for the whole family, from children's first visits to crowns and implants.</p>
+    <figure class="services-overview">
+      <img src="<?= e(asset('uploads/site/treatments-overview.jpg')) ?>" alt="An illustrated overview of restorative, conservative, pediatric, cosmetic, orthodontic, endodontic, prosthodontic and periodontal dentistry" loading="lazy" decoding="async" width="1536" height="1024">
+      <figcaption>Explore the range of care available for every stage of life.</figcaption>
+    </figure>
     <div class="row services-grid">
       <?php foreach ($services as $i => $s): ?>
         <div class="col-sm-6 col-lg-3 mb-4"><?php $n = $i + 1; require APP . '/views/partials/service_card.php'; ?></div>
@@ -154,7 +161,7 @@ $hours = lines(setting('hours_text'));
 
 <section class="cta-wrap">
   <div class="container">
-    <div class="cta-banner" style="background-image:url('<?= e(asset(setting('location_image', setting('about_image', 'uploads/site/about.svg')))) ?>')">
+    <div class="cta-banner" style="background-image:url('<?= e(asset($locationImage)) ?>')">
       <div class="row align-items-center">
         <div class="col-lg-7 mb-4 mb-lg-0">
           <h2>Ready for a healthier smile?</h2>

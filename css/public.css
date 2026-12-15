@@ -23,6 +23,13 @@ body.public h3 { font-size: 20px; font-weight: 700; }
 .section { padding: 64px 0; }
 .section-alt { background: transparent; }
 
+.services-overview { margin: 0 auto 34px; max-width: 1040px; padding: 10px; background: #fff; border: 1px solid var(--brand-line); border-radius: 22px; box-shadow: 0 12px 30px rgba(11, 46, 122, .1); }
+.services-overview img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.services-overview figcaption { padding: 10px 8px 2px; color: var(--muted); text-align: center; font-size: 14px; }
+@media (max-width: 575px) {
+  .services-overview { display: none; }
+}
+
 /* ---------- header (sticky) ---------- */
 .site-header { position: sticky; top: 0; z-index: 1030; background: var(--card); box-shadow: 0 2px 12px rgba(11, 46, 122, .12); }
 .topbar { background: var(--brand-dark); color: #fff; font-size: 14px; padding: 6px 0; }
@@ -60,7 +67,7 @@ body.public h3 { font-size: 20px; font-weight: 700; }
 }
 
 /* ---------- hero ---------- */
-.hero { position: relative; color: #fff; min-height: 560px; display: flex; align-items: center; background-size: cover; background-position: 70% center; }
+.hero { position: relative; color: #fff; min-height: 560px; display: flex; align-items: center; background-size: cover; background-position: 70% 38%; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 26, 72, .88) 0%, rgba(8, 26, 72, .6) 55%, rgba(8, 26, 72, .15) 100%); }
 .hero .container { position: relative; }
 .hero-tagline { font-size: 52px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; margin-bottom: 16px; text-shadow: 0 3px 12px rgba(0, 0, 0, .35); color: #fff; }

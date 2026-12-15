@@ -25,19 +25,19 @@ $field = function ($k, $label, $type = 'text', $help = '') use ($v) {
       </div>
       <?= $field('map_link', 'Google Maps link of the clinic (optional)', 'url', 'Once the clinic is on Google Maps: open it there, tap Share, copy the link and paste it here. Every address on the website opens this link. Empty = the map pin at the latitude/longitude above.') ?>
       <?= $field('hours_text', 'Opening hours (one line each)', 'textarea') ?>
-      <div class="form-group"><label>Location photo (entrance, shown on the Contact page)</label>
+      <div class="form-group"><label>Contact page photo (shown next to the map)</label>
         <input type="file" name="location_image" accept=".jpg,.jpeg,.png,.webp" class="form-control-file">
-        <img src="<?= e(asset($s['location_image'] ?? 'uploads/images/location.png')) ?>" alt="" class="mt-2" style="width:200px;border-radius:8px"></div>
+        <img src="<?= e(asset(clinic_image('location_image', clinic_image('about_image', 'uploads/site/clinic-about.jpg')))) ?>" alt="" class="mt-2" style="width:200px;border-radius:8px"></div>
     </div></div></div>
     <div class="col-lg-6 grid-margin"><div class="card h-100"><div class="card-body">
       <h4 class="card-title">Home page</h4>
       <?= $field('hero_text', 'Hero text (under the tagline)', 'textarea') ?>
       <div class="form-group"><label>Hero / header picture</label><input type="file" name="hero_image" accept=".jpg,.jpeg,.png,.webp" class="form-control-file">
-        <img src="<?= e(asset($s['hero_image'] ?? 'uploads/site/hero.svg')) ?>" alt="" class="mt-2" style="width:220px;border-radius:8px"></div>
+        <img src="<?= e(asset(clinic_image('hero_image', 'uploads/site/clinic-hero.jpg'))) ?>" alt="" class="mt-2" style="width:220px;border-radius:8px"></div>
       <?= $field('about_title', 'About title') ?>
       <?= $field('about_text', 'About text', 'textarea') ?>
       <div class="form-group"><label>About picture</label><input type="file" name="about_image" accept=".jpg,.jpeg,.png,.webp" class="form-control-file">
-        <img src="<?= e(asset($s['about_image'] ?? 'uploads/site/about.svg')) ?>" alt="" class="mt-2" style="width:160px;border-radius:8px"></div>
+        <img src="<?= e(asset(clinic_image('about_image', 'uploads/site/clinic-about.jpg'))) ?>" alt="" class="mt-2" style="width:160px;border-radius:8px"></div>
     </div></div></div>
     <div class="col-lg-6 grid-margin"><div class="card h-100"><div class="card-body">
       <h4 class="card-title">Mission, vision and values</h4>

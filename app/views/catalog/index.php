@@ -8,7 +8,7 @@
         <td class="text-nowrap"><strong><?= (int) $s['display_order'] ?></strong>
           <form method="post" action="<?= url('catalog/move/' . $s['service_id'] . '/up') ?>" class="d-inline"><?= csrf_field() ?><button class="btn btn-link btn-sm p-0 ml-2" <?= $i === 0 ? 'disabled' : '' ?> title="Move up">&uarr;</button></form>
           <form method="post" action="<?= url('catalog/move/' . $s['service_id'] . '/down') ?>" class="d-inline"><?= csrf_field() ?><button class="btn btn-link btn-sm p-0 ml-1" <?= $i === count($rows) - 1 ? 'disabled' : '' ?> title="Move down">&darr;</button></form></td>
-        <td><img src="<?= e(asset($s['image'] ?: 'uploads/site/about.svg')) ?>" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:6px"></td>
+        <td><img src="<?= e(asset(service_photo($s))) ?>" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:6px"></td>
         <td><strong><?= e($s['service_name']) ?></strong><?= $s['is_pediatric'] ? ' <span class="badge badge-info">Pediatric</span>' : '' ?><br><small><?= e($s['description']) ?></small></td>
         <td><?= (int) $s['duration_min'] ?> min</td>
         <td><?= (int) $s['dentists'] ?: '<span class="badge badge-danger">none</span>' ?></td>
