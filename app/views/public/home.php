@@ -91,10 +91,6 @@ $locationImage = clinic_image('location_image', clinic_image('about_image', 'upl
     <span class="eyebrow">What we do</span>
     <h2 class="section-title">Our Services</h2>
     <p class="section-sub">Complete dental care for the whole family, from children's first visits to crowns and implants.</p>
-    <figure class="services-overview">
-      <img src="<?= e(asset('uploads/site/treatments-overview.jpg')) ?>" alt="An illustrated overview of restorative, conservative, pediatric, cosmetic, orthodontic, endodontic, prosthodontic and periodontal dentistry" loading="lazy" decoding="async" width="1536" height="1024">
-      <figcaption>Explore the range of care available for every stage of life.</figcaption>
-    </figure>
     <div class="row services-grid">
       <?php foreach ($services as $i => $s): ?>
         <div class="col-sm-6 col-lg-3 mb-4"><?php $n = $i + 1; require APP . '/views/partials/service_card.php'; ?></div>

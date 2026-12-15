@@ -1,6 +1,7 @@
-<section class="page-hero"><div class="container"><h1>Our Services</h1></div></section>
-<section class="section">
+<section class="section services-section">
   <div class="container">
+    <span class="eyebrow">What we do</span>
+    <h2 class="section-title">Our Services</h2>
     <p class="section-sub">Eight areas of dental care, delivered by our dentists in Remera, Kigali. Choose a service to request your visit.</p>
     <div class="row services-grid">
       <?php foreach ($services as $i => $s): ?>

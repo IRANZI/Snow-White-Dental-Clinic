@@ -23,13 +23,6 @@ body.public h3 { font-size: 20px; font-weight: 700; }
 .section { padding: 64px 0; }
 .section-alt { background: transparent; }
 
-.services-overview { margin: 0 auto 34px; max-width: 1040px; padding: 10px; background: #fff; border: 1px solid var(--brand-line); border-radius: 22px; box-shadow: 0 12px 30px rgba(11, 46, 122, .1); }
-.services-overview img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.services-overview figcaption { padding: 10px 8px 2px; color: var(--muted); text-align: center; font-size: 14px; }
-@media (max-width: 575px) {
-  .services-overview { display: none; }
-}
-
 /* ---------- header (sticky) ---------- */
 .site-header { position: sticky; top: 0; z-index: 1030; background: var(--card); box-shadow: 0 2px 12px rgba(11, 46, 122, .12); }
 .topbar { background: var(--brand-dark); color: #fff; font-size: 14px; padding: 6px 0; }
@@ -295,8 +288,24 @@ body.public a.btn-outline-primary:hover { color: #fff !important; }
 .service-card .sc-more { font-size: 14px; font-weight: 600; text-decoration: none !important; white-space: nowrap; }
 .service-card .sc-more i { transition: transform .2s; display: inline-block; }
 .service-card:hover .sc-more i { transform: translateX(4px); }
+.service-card .sc-banner { min-height: 76px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; color: #fff; }
+.service-card .sc-banner-cyan { background: linear-gradient(135deg, #08a6c5, #0798b6); }
+.service-card .sc-banner-green { background: linear-gradient(135deg, #10ad63, #079a53); }
+.service-card .sc-icon { width: 58px; height: 58px; flex: 0 0 58px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: rgba(255, 255, 255, .98); color: #087b98; }
+.service-card .sc-banner-green .sc-icon { color: #16824e; }
+.service-card .sc-icon svg { width: 39px; height: 39px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.service-card .sc-banner-title { min-width: 0; color: #fff !important; text-decoration: none !important; font-size: 19px; line-height: 1.13; font-weight: 800; }
+.service-card .sc-banner-title:hover { color: #fff !important; }
+.service-card .sc-media img { width: 100%; height: 82px; aspect-ratio: auto; object-fit: cover; object-position: center 42%; }
+.service-card .body { min-height: 164px; padding: 13px 15px 15px; }
+.service-card .sc-actions { padding-top: 11px; }
+.services-section { padding-top: 56px; }
+.services-section .section-sub { margin-bottom: 36px; }
 @media (max-width: 575px) {
-  .service-card .sc-media img { aspect-ratio: 16 / 9; }
+  .service-card .sc-banner { min-height: 72px; }
+  .service-card .sc-banner-title { font-size: 17px; }
+  .service-card .sc-media img { height: 90px; }
 }
 /* sliding cards must not widen the page while they come in from the sides */
 body.public main { overflow-x: hidden; }
