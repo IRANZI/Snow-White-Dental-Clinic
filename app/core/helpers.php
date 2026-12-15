@@ -150,7 +150,11 @@ function clinic_image(string $key, string $fallback): string
 function service_photo(array $service): string
 {
     $uploaded = trim((string) ($service['image'] ?? ''));
-    if ($uploaded !== '' && $uploaded !== 'uploads/site/about.svg') {
+    // Older service records point at generated SVG illustrations in this folder.
+    // They are defaults, not clinic uploads; use the category photo instead.
+    $legacyIllustration = str_starts_with($uploaded, 'uploads/services/')
+        && strtolower(pathinfo($uploaded, PATHINFO_EXTENSION)) === 'svg';
+    if ($uploaded !== '' && $uploaded !== 'uploads/site/about.svg' && !$legacyIllustration) {
         return $uploaded;
     }
 
