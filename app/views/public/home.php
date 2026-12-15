@@ -2,9 +2,9 @@
 $why = array_map(fn($l) => array_pad(explode('|', $l, 2), 2, ''), lines(setting('why_choose_us')));
 $whyIcons = ['typcn-user-outline', 'typcn-heart-outline', 'typcn-lightbulb', 'typcn-messages', 'typcn-star-outline', 'typcn-tick-outline'];
 $hours = lines(setting('hours_text'));
-$heroImage = clinic_image('hero_image', 'uploads/site/clinic-hero.jpg');
-$aboutImage = clinic_image('about_image', 'uploads/site/clinic-about.jpg');
-$locationImage = clinic_image('location_image', $aboutImage);
+$heroImage = clinic_image('about_image', 'uploads/site/clinic-about.jpg');
+$aboutImage = clinic_image('hero_image', 'uploads/site/clinic-hero.jpg');
+$locationImage = clinic_image('location_image', clinic_image('about_image', 'uploads/site/clinic-about.jpg'));
 ?>
 <section class="hero" style="background-image:url('<?= e(asset($heroImage)) ?>')">
   <div class="container">

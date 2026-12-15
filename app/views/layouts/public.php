@@ -23,7 +23,7 @@ if (!$partnerRows) {
 // details search engines and Google Maps read about the clinic (schema.org Dentist)
 $business = [
     '@context' => 'https://schema.org', '@type' => 'Dentist', 'name' => clinic_name(), 'slogan' => setting('tagline'),
-    'url' => Notifier::absolute(''), 'logo' => Notifier::absolute('uploads/avatars/logo.png'), 'image' => Notifier::absolute(clinic_image('hero_image', 'uploads/site/clinic-hero.jpg')),
+    'url' => Notifier::absolute(''), 'logo' => Notifier::absolute('uploads/avatars/logo.png'), 'image' => Notifier::absolute(clinic_image('about_image', 'uploads/site/clinic-about.jpg')),
     'telephone' => substr(tel_href(setting('phone')), 4), 'email' => setting('email'), 'hasMap' => map_href(),
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('address'), 'addressLocality' => 'Kigali', 'addressCountry' => 'RW'],
     'geo' => ['@type' => 'GeoCoordinates', 'latitude' => (float) setting('latitude', '-1.9539167'), 'longitude' => (float) setting('longitude', '30.1133056')],
