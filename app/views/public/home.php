@@ -3,7 +3,7 @@ $why = array_map(fn($l) => array_pad(explode('|', $l, 2), 2, ''), lines(setting(
 $whyIcons = ['typcn-user-outline', 'typcn-heart-outline', 'typcn-lightbulb', 'typcn-messages', 'typcn-star-outline', 'typcn-tick-outline'];
 $hours = lines(setting('hours_text'));
 $heroImage = clinic_image('about_image', 'uploads/site/clinic-about.jpg');
-$aboutImage = clinic_image('hero_image', 'uploads/site/clinic-hero.jpg');
+$aboutImage = 'uploads/site/clinic-exterior.jpg';
 $locationImage = clinic_image('location_image', clinic_image('about_image', 'uploads/site/clinic-about.jpg'));
 ?>
 <section class="hero" style="background-image:url('<?= e(asset($heroImage)) ?>')">
@@ -55,8 +55,8 @@ $locationImage = clinic_image('location_image', clinic_image('about_image', 'upl
     <div class="about-panel">
       <div class="row align-items-stretch">
         <div class="col-lg-5">
-          <div class="about-photo">
-            <img src="<?= e(asset($aboutImage)) ?>" alt="Modern dental care and smiling patients" loading="lazy" decoding="async">
+          <div class="about-photo about-photo-exterior">
+            <img src="<?= e(asset($aboutImage)) ?>" alt="Exterior of Snow White Dental Clinic in Remera, Kigali" loading="lazy" decoding="async" width="1152" height="1536">
             <div class="about-badge"><?= e(setting('tagline')) ?><small><?= e($hours[0] ?? '') ?></small></div>
           </div>
         </div>
