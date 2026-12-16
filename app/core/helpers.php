@@ -197,25 +197,46 @@ function tel_href(string $phone): string
     return 'tel:+' . $digits;
 }
 
+/** Text Google Maps should show as the place name (clinic name at the saved pin). */
+function map_place_query(): string
+{
+    $name = clinic_name();
+    $address = trim((string) setting('address'));
+    $lat = setting('latitude', '-1.9539167');
+    $lng = setting('longitude', '30.1133056');
+    $label = $address !== '' ? $name . ', ' . $address : $name;
+
+    return $label . ' @' . $lat . ',' . $lng;
+}
+
 /**
  * Google Maps link to the clinic: the clinic's own Google Maps link (Website Content) when set,
- * else the map pin at the saved coordinates. Every address on the website links here.
+ * else a search that labels the pin with the clinic name. Every address on the website links here.
  */
 function map_href(): string
 {
     $link = setting('map_link');
-    if (preg_match('#^https://#i', $link)) {
+    if (preg_match('#^https://#i', $link) && preg_match('#/place/|goo\.gl/maps|maps\.app\.goo\.gl#i', $link)) {
         return $link;
     }
-    return 'https://www.google.com/maps/dir/?api=1&destination='
-        . rawurlencode(setting('latitude', '-1.9539167') . ',' . setting('longitude', '30.1133056'));
+    return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode(map_place_query());
+}
+
+/** Directions to the clinic, with the clinic name as the destination. */
+function map_directions_href(): string
+{
+    $link = setting('map_link');
+    if (preg_match('#^https://#i', $link) && preg_match('#/place/|goo\.gl/maps|maps\.app\.goo\.gl#i', $link)) {
+        return $link;
+    }
+    return 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode(map_place_query());
 }
 
 /** The clinic address as a link that opens Google Maps (new tab) */
 function address_link(string $class = ''): string
 {
     return '<a href="' . e(map_href()) . '" target="_blank" rel="noopener" class="address-link ' . e($class) . '"'
-        . ' title="Open in Google Maps">' . e(setting('address')) . '</a>';
+        . ' title="Open ' . e(clinic_name()) . ' in Google Maps">' . e(setting('address')) . '</a>';
 }
 
 /** YouTube video id from a youtube.com / youtu.be link, or '' */

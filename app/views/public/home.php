@@ -73,7 +73,7 @@ $locationImage = 'uploads/site/clinic-exterior.jpg';
             <div class="fact-row">
               <div class="fact"><strong><?= count($services) ?></strong><span>dental services</span></div>
               <div class="fact"><strong>24/7</strong><span>open every day and night</span></div>
-              <a class="fact fact-link" href="<?= e(map_href()) ?>" target="_blank" rel="noopener" title="Open in Google Maps"><strong>Remera</strong><span><i class="typcn typcn-location"></i> KG 17 Ave, Kigali - map</span></a>
+              <a class="fact fact-link" href="<?= e(map_href()) ?>" target="_blank" rel="noopener" title="Open <?= e(clinic_name()) ?> in Google Maps"><strong><?= e(clinic_name()) ?></strong><span><i class="typcn typcn-location"></i> Remera, KG 17 Ave - map</span></a>
             </div>
             <div class="d-flex flex-wrap" style="gap:12px">
               <a href="<?= url('book') ?>" class="btn-book"><i class="typcn typcn-calendar-outline"></i> Book Appointment</a>

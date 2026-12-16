@@ -1,4 +1,3 @@
-<?php $coords = setting('latitude', '-1.9539167') . ',' . setting('longitude', '30.1133056'); ?>
 <section class="page-hero"><div class="container"><h1>Contact Us</h1></div></section>
 
 <section class="section pb-0" id="location">
@@ -8,13 +7,13 @@
     <div class="row">
       <div class="col-lg-7 mb-4">
         <figure class="location-photo mb-0">
-          <a href="<?= e(map_href()) ?>" target="_blank" rel="noopener" title="Open our location in Google Maps"><img src="<?= e(asset(clinic_image('location_image', clinic_image('about_image', 'uploads/site/clinic-about.jpg')))) ?>" alt="Example of modern dental care" loading="lazy" decoding="async"></a>
+          <a href="<?= e(map_href()) ?>" target="_blank" rel="noopener" title="Open <?= e(clinic_name()) ?> in Google Maps"><img src="<?= e(asset(clinic_image('location_image', clinic_image('about_image', 'uploads/site/clinic-about.jpg')))) ?>" alt="Example of modern dental care" loading="lazy" decoding="async"></a>
           <figcaption><i class="typcn typcn-location"></i> Our Remera location - <?= address_link() ?></figcaption>
         </figure>
       </div>
       <div class="col-lg-5 mb-4 d-flex flex-column">
         <?php $mapClass = 'flex-grow-1'; $mapStyle = 'min-height:300px'; require APP . '/views/partials/map.php'; ?>
-        <a class="btn btn-primary btn-lg mt-3" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=<?= e($coords) ?>">
+        <a class="btn btn-primary btn-lg mt-3" target="_blank" rel="noopener" href="<?= e(map_directions_href()) ?>">
           <i class="typcn typcn-directions"></i> Get Directions</a>
       </div>
     </div>

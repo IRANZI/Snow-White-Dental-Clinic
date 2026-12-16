@@ -1,7 +1,3 @@
-<?php
-$lat = setting('latitude', '-1.9539167');
-$lng = setting('longitude', '30.1133056');
-?>
 <section class="page-hero"><div class="container"><h1><?= e(clinic_name()) ?></h1></div></section>
 <section class="section">
   <div class="container">
@@ -15,7 +11,7 @@ $lng = setting('longitude', '30.1133056');
         <h3>Address</h3>
         <p><i class="typcn typcn-location-outline"></i><?= address_link() ?></p>
         <a class="btn btn-primary mb-4" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/dir/?api=1&destination=<?= e($lat . ',' . $lng) ?>"><i class="typcn typcn-directions"></i> Get Directions</a>
+           href="<?= e(map_directions_href()) ?>"><i class="typcn typcn-directions"></i> Get Directions</a>
         <a class="btn btn-outline-primary mb-4" target="_blank" rel="noopener" href="<?= e(map_href()) ?>"><i class="typcn typcn-location"></i> Open in Google Maps</a>
         <h3>Opening hours</h3>
         <?php foreach (lines(setting('hours_text')) as $l): ?><p class="mb-1"><i class="typcn typcn-time"></i><?= e($l) ?></p><?php endforeach; ?>
