@@ -2,11 +2,8 @@
 $why = array_map(fn($l) => array_pad(explode('|', $l, 2), 2, ''), lines(setting('why_choose_us')));
 $whyIcons = ['typcn-user-outline', 'typcn-heart-outline', 'typcn-lightbulb', 'typcn-messages', 'typcn-star-outline', 'typcn-tick-outline'];
 $hours = lines(setting('hours_text'));
-$heroImage = clinic_image('about_image', 'uploads/site/clinic-about.jpg');
-$aboutImage = clinic_image('hero_image', 'uploads/site/clinic-hero.jpg');
-$locationImage = 'uploads/site/clinic-exterior.jpg';
 ?>
-<section class="hero" style="background-image:url('<?= e(asset($heroImage)) ?>')">
+<section class="hero" style="background-image:url('<?= e(asset(setting('hero_image', 'uploads/site/hero.svg'))) ?>')">
   <div class="container">
     <p class="hero-name"><?= e(clinic_name()) ?></p>
     <div class="hero-marquee">
@@ -56,7 +53,7 @@ $locationImage = 'uploads/site/clinic-exterior.jpg';
       <div class="row align-items-stretch">
         <div class="col-lg-5">
           <div class="about-photo">
-            <img src="<?= e(asset($aboutImage)) ?>" alt="Modern dental care and smiling patients" loading="lazy" decoding="async">
+            <img src="<?= e(asset(setting('about_image', 'uploads/site/about.svg'))) ?>" alt="A patient at <?= e(clinic_name()) ?>">
             <div class="about-badge"><?= e(setting('tagline')) ?><small><?= e($hours[0] ?? '') ?></small></div>
           </div>
         </div>
@@ -72,7 +69,7 @@ $locationImage = 'uploads/site/clinic-exterior.jpg';
             </ul>
             <div class="fact-row">
               <div class="fact"><strong><?= count($services) ?></strong><span>dental services</span></div>
-              <div class="fact"><strong>24/7</strong><span>open every day and night</span></div>
+              <div class="fact"><strong>Mon–Sat 8h–21h</strong><span>Sun 9h–19h</span></div>
               <a class="fact fact-link" href="<?= e(map_href()) ?>" target="_blank" rel="noopener" title="Open <?= e(clinic_name()) ?> in Google Maps"><strong><?= e(clinic_name()) ?></strong><span><i class="typcn typcn-location"></i> Remera, KG 17 Ave - map</span></a>
             </div>
             <div class="d-flex flex-wrap" style="gap:12px">
@@ -157,7 +154,7 @@ $locationImage = 'uploads/site/clinic-exterior.jpg';
 
 <section class="cta-wrap">
   <div class="container">
-    <div class="cta-banner" style="background-image:url('<?= e(asset($locationImage)) ?>')">
+    <div class="cta-banner" style="background-image:url('<?= e(asset(setting('location_image', setting('about_image', 'uploads/site/about.svg')))) ?>')">
       <div class="row align-items-center">
         <div class="col-lg-7 mb-4 mb-lg-0">
           <h2>Ready for a healthier smile?</h2>

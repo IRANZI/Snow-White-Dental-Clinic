@@ -251,6 +251,12 @@ class HomeController extends Controller
                     'enquiries',
                     false
                 );
+                // Confirmation email to the visitor
+                $guestBody = "Hello {$data['full_name']},\n\n"
+                    . "Thank you for your appointment request" . ($service ? " for {$service['service_name']}" : '') . ".\n\n"
+                    . "We have received your details and will contact you at {$data['email']} or {$data['phone']} to confirm a date and time.\n\n"
+                    . "Please note: this is not yet a confirmed appointment. The clinic will be in touch shortly.";
+                Notifier::mail($data['email'], 'Appointment request received', $guestBody);
                 Audit::log('appointment_enquiry_received', 'enquiry', $id, null, null);
                 flash('success', 'Thank you. Your request was sent. The clinic will contact you to arrange a date and time; this is not yet a confirmed appointment.');
                 redirect($bookPath);
